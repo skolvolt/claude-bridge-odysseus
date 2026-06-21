@@ -1,0 +1,14 @@
+[Unit]
+Description=Claude Code OpenAI Bridge for Odysseus
+After=network.target
+Before=odysseus.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theroachhouse/odysseus
+ExecStart=/home/theroachhouse/odysseus/venv/bin/python /home/theroachhouse/odysseus/claude_bridge.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
